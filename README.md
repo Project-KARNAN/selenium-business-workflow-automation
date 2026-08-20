@@ -103,4 +103,3 @@ ruff format --check .
 ## License
 
 MIT
-

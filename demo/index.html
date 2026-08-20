@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Northstar Growth Console</title>
+  <style>
+    :root{--ink:#14213d;--muted:#667085;--paper:#f5f7fb;--blue:#3157d5;--teal:#0e9f8a;--line:#e4e7ec}
+    *{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+    button,select,input{font:inherit}button{border:0;border-radius:10px;padding:12px 16px;cursor:pointer;font-weight:700}
+    .login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#edf2ff,#f7fffc)}
+    .login-card{width:min(430px,90vw);padding:42px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 70px #3157d51f}
+    .eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{margin:10px 0 8px;font-size:32px}
+    .muted{color:var(--muted);line-height:1.55}label{display:block;margin:24px 0 8px;font-weight:700}
+    input,select{width:100%;padding:12px 14px;border:1px solid #ccd1dc;border-radius:10px;background:#fff}.primary{width:100%;margin-top:14px;color:#fff;background:var(--blue)}
+    .dashboard{display:none;min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:240px;padding:28px 20px;color:#fff;background:#101828}.brand{font-size:21px;font-weight:850}
+    .nav{margin-top:36px;display:grid;gap:8px}.nav button{text-align:left;color:#d0d5dd;background:transparent}.nav button.active{color:#fff;background:#344054}
+    main{margin-left:240px;padding:36px}.topbar{display:flex;justify-content:space-between}.pill{padding:8px 12px;border-radius:999px;color:#08735f;background:#d8fbf2;font-weight:700;height:max-content}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:30px 0}.metric,.panel,.workflow-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 30px #1018280a}
+    .metric{padding:22px}.metric strong{display:block;margin:12px 0 5px;font-size:28px}.metric span{color:var(--muted)}.metric .delta{color:var(--teal);font-weight:700}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{padding:24px}.bars{height:190px;display:flex;align-items:end;gap:14px;padding-top:30px}
+    .bar{flex:1;background:linear-gradient(#6f8af0,#3157d5);border-radius:8px 8px 3px 3px}.workflow-card{padding:24px;text-align:left;border-left:5px solid var(--blue)}
+    .row{display:flex;gap:12px;align-items:end}.row>div{flex:1}.action{color:#fff;background:var(--teal);white-space:nowrap}.status{margin-top:16px;min-height:24px;color:#08735f;font-weight:700}
+    @media(max-width:900px){.sidebar{display:none}main{margin:0}.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <section id="login" class="login"><div class="login-card">
+    <div class="eyebrow">Portfolio demonstration</div><h1>Northstar Console</h1>
+    <p class="muted">A fictional growth dashboard for demonstrating safe browser-workflow automation.</p>
+    <label for="demo-user">Demo identity</label><input id="demo-user" placeholder="demo.user@example.invalid" autocomplete="off">
+    <button id="continue-button" class="primary">Continue to dashboard</button>
+  </div></section>
+  <section id="dashboard" class="dashboard">
+    <aside class="sidebar"><div class="brand">Northstar</div><div class="nav"><button class="active">Overview</button><button>Pipeline</button><button>Partners</button><button>Reports</button></div></aside>
+    <main>
+      <div class="topbar"><div><div class="eyebrow">Growth command center</div><h1 id="panel-title">Executive Overview</h1><p class="muted">Fictional data for demonstration only.</p></div><div class="pill">Automation-ready</div></div>
+      <div class="metrics">
+        <div class="metric"><span>Qualified pipeline</span><strong>₹8.4 Cr</strong><span class="delta">+12.8%</span></div>
+        <div class="metric"><span>Active opportunities</span><strong>148</strong><span class="delta">+9 this week</span></div>
+        <div class="metric"><span>Conversion rate</span><strong>21.6%</strong><span class="delta">+2.1 pts</span></div>
+        <div class="metric"><span>Partner-sourced value</span><strong>₹2.1 Cr</strong><span class="delta">25% of pipeline</span></div>
+      </div>
+      <div class="grid">
+        <div class="panel"><h2>Regional momentum</h2><div class="bars"><div class="bar" style="height:55%"></div><div class="bar" style="height:82%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:94%"></div><div class="bar" style="height:73%"></div></div></div>
+        <button class="workflow-card" data-card="growth-overview"><div class="eyebrow">Automated workflow</div><h2>Growth Overview</h2><p class="muted">Open reporting, select a region, and generate a management-ready summary.</p></button>
+      </div>
+      <div id="report-panel" class="panel" style="margin-top:18px;display:none"><div class="row"><div><label for="region-filter">Region</label><select id="region-filter"><option>North</option><option selected>South</option><option>East</option><option>West</option></select></div><button id="generate-report" class="action">Generate report</button></div><p>Active region: <strong id="active-region">South</strong></p><div id="report-status" class="status"></div></div>
+    </main>
+  </section>
+  <script>
+    const login=document.querySelector('#login'),dashboard=document.querySelector('#dashboard');
+    document.querySelector('#continue-button').onclick=()=>{if(document.querySelector('#demo-user').value.trim()){login.style.display='none';dashboard.style.display='block'}};
+    document.querySelector('[data-card="growth-overview"]').onclick=()=>{document.querySelector('#panel-title').textContent='Growth Overview';document.querySelector('#report-panel').style.display='block'};
+    document.querySelector('#region-filter').onchange=e=>{document.querySelector('#active-region').textContent=e.target.value;document.querySelector('#report-status').textContent=''};
+    document.querySelector('#generate-report').onclick=()=>{const r=document.querySelector('#region-filter').value;document.querySelector('#report-status').textContent=`Report ready — ${r} region workflow completed successfully.`};
+  </script>
+</body>
+</html>

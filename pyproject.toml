@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "selenium-business-workflow-automation"
+version = "1.0.0"
+description = "Safe Selenium demonstration for repeatable business-dashboard workflows"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Adarsh Ramat" }]
+dependencies = ["selenium>=4.23,<5"]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6,<1"]
+
+[tool.setuptools.packages.find]
+include = ["browser_workflow*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
